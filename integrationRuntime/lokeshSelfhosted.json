@@ -1,0 +1,6 @@
+{
+	"name": "lokeshSelfhosted",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

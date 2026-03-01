@@ -2,11 +2,11 @@
 	"name": "ds_source",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "ls_datalake",
+			"referenceName": "lokeshADLS",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"FileName": {
+			"filename": {
 				"type": "string"
 			}
 		},
@@ -16,17 +16,30 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": {
-					"value": "@dataset().FileName",
+					"value": "@dataset().filename",
 					"type": "Expression"
 				},
-				"fileSystem": "rawdata"
+				"fileSystem": "bronze"
 			},
 			"columnDelimiter": ",",
 			"escapeChar": "\\",
 			"firstRowAsHeader": true,
 			"quoteChar": "\""
 		},
-		"schema": []
+		"schema": [
+			{
+				"name": "airline_id",
+				"type": "String"
+			},
+			{
+				"name": "airline_name",
+				"type": "String"
+			},
+			{
+				"name": "country",
+				"type": "String"
+			}
+		]
 	},
 	"type": "Microsoft.DataFactory/factories/datasets"
 }

@@ -1,0 +1,9 @@
+{
+	"name": "FirstResource4770",
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "3c7cf541-065e-4615-a9d3-013776de0ba6",
+		"tenantId": "4b6efd75-7424-4465-b63b-34393534d5dc"
+	}
+}

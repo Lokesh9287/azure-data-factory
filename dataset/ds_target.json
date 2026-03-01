@@ -2,11 +2,11 @@
 	"name": "ds_target",
 	"properties": {
 		"linkedServiceName": {
-			"referenceName": "ls_datalake",
+			"referenceName": "lokeshADLS",
 			"type": "LinkedServiceReference"
 		},
 		"parameters": {
-			"FileName": {
+			"filename": {
 				"type": "string"
 			}
 		},
@@ -16,14 +16,47 @@
 			"location": {
 				"type": "AzureBlobFSLocation",
 				"fileName": {
-					"value": "@dataset().FileName",
+					"value": "@dataset().filename",
 					"type": "Expression"
 				},
-				"fileSystem": "bronze"
+				"fileSystem": "silver"
 			},
 			"compressionCodec": "snappy"
 		},
-		"schema": []
+		"schema": [
+			{
+				"name": "customer_id",
+				"type": "UTF8"
+			},
+			{
+				"name": "first_name",
+				"type": "UTF8"
+			},
+			{
+				"name": "last_name",
+				"type": "UTF8"
+			},
+			{
+				"name": "email",
+				"type": "UTF8"
+			},
+			{
+				"name": "phone_number",
+				"type": "UTF8"
+			},
+			{
+				"name": "city",
+				"type": "UTF8"
+			},
+			{
+				"name": "signup_date",
+				"type": "UTF8"
+			},
+			{
+				"name": "last_updated_timestamp",
+				"type": "UTF8"
+			}
+		]
 	},
 	"type": "Microsoft.DataFactory/factories/datasets"
 }
